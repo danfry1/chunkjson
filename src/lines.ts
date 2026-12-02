@@ -64,7 +64,7 @@ export function lines(options: LinesOptions = {}): TransformStream<Uint8Array | 
   };
 
   return new TransformStream<Uint8Array | string, string>({
-    transform(chunk, controller) {
+    transform(chunk, controller): void {
       buffer += typeof chunk === "string" ? chunk : decoder.decode(chunk, { stream: true });
 
       let index = buffer.indexOf(delimiter);
@@ -77,7 +77,7 @@ export function lines(options: LinesOptions = {}): TransformStream<Uint8Array | 
       checkLength(buffer.length, lineNumber + 1, maxLineLength);
     },
 
-    flush(controller) {
+    flush(controller): void {
       buffer += decoder.decode();
       if (buffer !== "" && emitTrailing) {
         emit(buffer, controller);
