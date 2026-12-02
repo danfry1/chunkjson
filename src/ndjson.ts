@@ -77,7 +77,7 @@ export function stringifyNdjson<T = unknown>(
 ): TransformStream<T, string> {
   const delimiter = options.delimiter ?? "\n";
   return new TransformStream<T, string>({
-    transform(value, controller) {
+    transform(value, controller): void {
       const json = JSON.stringify(value);
       if (json === undefined) {
         return;

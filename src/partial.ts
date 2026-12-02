@@ -44,7 +44,7 @@ export function parsePartialJson<T = unknown>(
   });
 
   return new TransformStream<Uint8Array | string, T>({
-    transform(chunk, controller) {
+    transform(chunk, controller): void {
       const text = typeof chunk === "string" ? chunk : decoder.decode(chunk, { stream: true });
       dirty = false;
       parser.write(text);
@@ -56,7 +56,7 @@ export function parsePartialJson<T = unknown>(
       }
     },
 
-    flush(controller) {
+    flush(controller): void {
       parser.write(decoder.decode());
       parser.end();
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
