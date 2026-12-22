@@ -55,7 +55,7 @@ export function parseJsonArray<T = unknown>(
   });
 
   return new TransformStream<Uint8Array | string, T>({
-    transform(chunk, controller) {
+    transform(chunk, controller): void {
       controllerRef = controller;
       const text = typeof chunk === "string" ? chunk : decoder.decode(chunk, { stream: true });
       consumed += text.length;
@@ -68,7 +68,7 @@ export function parseJsonArray<T = unknown>(
       parser.write(text);
     },
 
-    flush(controller) {
+    flush(controller): void {
       controllerRef = controller;
       parser.write(decoder.decode());
       parser.end();
